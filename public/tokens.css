@@ -1,0 +1,34 @@
+/* Shared design tokens for the Oskar proposal, site, bot and Direct emulators: porcelain + nude with a red-lacquer accent. */
+@import url("https://fonts.googleapis.com/css2?family=Prata&family=Onest:wght@400;500;600;700&display=swap");
+
+:root{
+  --bg:#F6F2EE;          /* page: porcelain */
+  --surface:#FFFFFF;     /* cards */
+  --surface2:#EFE7E0;    /* raised / inputs: nude */
+  --line:#E3D8CF;        /* hairlines */
+  --text:#1E191B;
+  --text2:#4D4347;
+  --muted:#877B7F;
+  --accent:#B0172F;      /* the single accent: red lacquer */
+  --accent-ink:#FFFFFF;  /* text on accent */
+  --accent-2:#8E1125;    /* accent hover */
+  --powder:#EBDACD;      /* nude fill */
+  --powder-2:#F4EBE4;
+  --ok:#4F8A63;
+  --danger:#B94A48;
+  --r:14px;
+  --pad:16px;            /* side gutter on phones */
+  --btn-h:52px;          /* fixed button height */
+  --font-head:"Prata",Georgia,serif;
+  --font:"Onest",system-ui,sans-serif;
+}
+
+/* Prata has one weight: never fake-bold it. */
+h1,h2,h3,[class*="head"]{font-synthesis:none}
+
+/* Buttons: fixed height, full width by default, no glow shadows. */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--btn-h);
+  border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font:600 15px/1 var(--font);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{background:#E0D6D0;color:#877B7F;cursor:default}

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oskar - маникюр и педикюр на Короля 88 (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Oskar, ногтевая студия, Минск, ул. Короля 88: маникюр, покрытие гель-лак, наращивание, педикюр, дизайн. Демо-концепт сайта с расчётом цены дизайна.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oskar - маникюр и педикюр на Короля 88">
+<meta property="og:description" content="Демо: сайт с ценами, работами и расчётом дизайна для ногтевой студии Oskar, Минск.">
+<meta property="og:image" content="https://guzerchuk.site/demo/oskar/img/og.jpg">
+<meta property="og:url" content="https://guzerchuk.site/demo/oskar/site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F2EE">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B0172F'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FFF' font-family='Georgia'%3EO%3C/text%3E%3C/svg%3E">
+<script>
+  // Ссылки: онлайн-запись студии (DIKIDI) и Telegram-бот расчёта дизайна. Поменять здесь - поменяются все кнопки.
+  const BOOKING_URL = "https://dikidi.ru/1990833";
+  const BOT_URL = "../bot/";   // в проде: "https://t.me/<имя_бота>"
+</script>
+<script src="../data/data.js"></script>
+<script src="../shared/engine.js"></script>
+<style>
+:root{--ink:var(--text);--r:16px;--gut:16px;--maxw:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--font-head);font-weight:400;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:clamp(30px,6vw,44px);margin-bottom:8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lead{color:var(--text2);font-size:16px}
+section{padding:44px 0}
+
+.btn{display:inline-flex;width:auto;align-items:center;justify-content:center;gap:10px;height:var(--btn-h);padding:0 22px;border-radius:14px;
+  font:600 15px/1 var(--font);text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(246,242,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
+.logo b{font:400 24px/1 var(--font-head);letter-spacing:.04em}
+.demo-badge{white-space:nowrap;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--powder);color:var(--accent-2);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+nav{display:none;gap:24px;font-size:14px;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+.hero{padding:24px 0 36px}
+.hero-grid{display:grid;gap:22px}
+.hero h1{font-size:clamp(40px,10vw,72px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin:14px 0 18px;max-width:500px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text2);text-decoration:none}
+.chip .star{color:#C9902F}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta .btn{padding:0 12px}
+.hero-photo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--powder)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.ticket{position:absolute;left:12px;bottom:12px;right:12px;background:var(--surface);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:1px solid var(--line)}
+.ticket .ic{width:40px;height:40px;border-radius:12px;background:var(--powder);display:grid;place-items:center;font-size:20px;flex:none}
+.ticket b{display:block;font-size:14px}
+.ticket small{display:block;color:var(--muted);font-size:12px}
+
+/* калькулятор */
+.calc{background:var(--powder-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc-grid{display:grid;gap:18px;margin-top:18px}
+.q{margin-bottom:14px}
+.q b{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px/1 var(--font);cursor:pointer}
+.opts button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts.off{opacity:.4;pointer-events:none}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start}
+.res small{color:var(--muted);font-size:13px}
+.res .sum{font:400 40px/1 var(--font-head);color:var(--accent)}
+.res .time{font-weight:600}
+.res .params{color:var(--text2);font-size:14px}
+.res .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.res .btns .btn{padding:0 10px;font-size:14px}
+
+/* прайс */
+.cats{display:grid;gap:12px;margin-top:18px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cat h3{padding:12px 16px;background:var(--powder-2);border-bottom:1px solid var(--line);font-size:20px;color:var(--accent-2)}
+.cat ul{list-style:none}
+.cat li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.cat li:last-child{border-bottom:0}
+.cat li span{font-weight:600}
+.cat li small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.cat li b{font:400 19px/1 var(--font-head);white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* работы */
+.filters{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 13.5px/1 var(--font);color:var(--text2);cursor:pointer}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.work{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--powder);border:1px dashed var(--accent);display:flex;align-items:flex-end}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.work span{position:relative;margin:8px;padding:5px 8px;border-radius:8px;background:var(--surface);font-size:12px;font-weight:600;color:var(--text2)}
+.work[hidden]{display:none}
+
+/* как найти */
+.map-grid{display:grid;gap:16px;margin-top:18px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:280px;background:var(--powder)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.info{display:grid;gap:12px;align-content:start}
+.line{display:flex;gap:12px;align-items:flex-start}
+.line .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:18px}
+.line small{display:block;color:var(--muted);font-size:13px}
+.line a{text-decoration:none;font-weight:600}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:6px}
+footer a{color:var(--text2)}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#F3E9E4;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
+.demo-bar .in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-bar p{font-size:12px;line-height:1.35}
+.demo-bar b{color:#fff}
+.demo-bar .btn{background:var(--accent);color:#fff;height:40px;font-size:14px;padding:0 14px}
+
+@media (max-width:380px){.cta .btn,.res .btns .btn,.btn-grid .btn{font-size:13.5px;padding:0 8px}}
+@media (min-width:760px){
+  :root{--gut:24px}
+  section{padding:68px 0}
+  nav{display:flex}
+  .hero{padding:44px 0 60px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero-photo{aspect-ratio:4/5}
+  .cta{display:flex}
+  .calc-grid{grid-template-columns:1.3fr 1fr;gap:32px}
+  .cats{grid-template-columns:repeat(3,1fr);align-items:start}
+  .works{grid-template-columns:repeat(4,1fr);gap:12px}
+  .map-grid{grid-template-columns:1.4fr 1fr}
+  .map{height:360px}
+  footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>OSKAR</b><span class="demo-badge">Демо-версия</span></a>
+    <nav>
+      <a href="#calc">Расчёт дизайна</a>
+      <a href="#price">Цены</a>
+      <a href="#works">Работы</a>
+      <a href="#find">Как найти</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" data-book href="#">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Ногтевая студия · Минск</div>
+        <h1>Маникюр на <em>Короля 88</em></h1>
+        <p class="lead">Пришлите фото дизайна - цена и время за 5 секунд.</p>
+        <div class="facts">
+          <a class="chip" href="https://yandex.by/maps/?text=%D0%9E%D1%81%D0%BA%D0%B0%D1%80%20%D0%BD%D0%BE%D0%B3%D1%82%D0%B8%20%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8F%2088" target="_blank" rel="noopener"><span class="star">★</span> 97 отзывов на Яндекс.Картах</a>
+          <span class="chip">📍 ул. Короля 88</span>
+          <span class="chip">💬 Telegram / Viber / WhatsApp</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" data-book href="#">Записаться</a>
+          <a class="btn btn-ghost" data-bot href="#">📸 Рассчитать дизайн</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../img/red-almond.jpg" alt="Красный маникюр, форма миндаль (стоковое фото)">
+        <div class="ticket"><div class="ic">📸</div><div><b>«Хочу такой, сколько будет?»</b><small>Фото в бот - ответ с ценой «от-до» и временем</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="eyebrow">Без переписки</div>
+      <h2>Сколько стоит ваш дизайн?</h2>
+      <p class="lead">4 вопроса - примерная цена и время.</p>
+      <div class="calc-grid">
+        <div id="qs"></div>
+        <div class="res" aria-live="polite">
+          <small>Примерно, по прайсу студии (демо)</small>
+          <div class="sum" id="sum">-</div>
+          <div class="time" id="time"></div>
+          <div class="params" id="params"></div>
+          <div class="btns">
+            <a class="btn btn-primary" data-book href="#">Записаться</a>
+            <a class="btn btn-ghost" data-bot href="#">По фото</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="eyebrow">Прайс</div>
+      <h2>Цены</h2>
+      <p class="lead">Примерные, точнее скажет мастер.</p>
+    <!-- PRICES:BEGIN (генерируется из bot/config.json: python -m oskar_bot.sync_public) -->
+    <div class="cats">
+      <div class="cat"><h3>Маникюр</h3><ul>
+        <li><span>Маникюр без покрытия<small>~45 мин</small></span><b>25-30 BYN</b></li>
+        <li><span>Маникюр + гель-лак<small>~1 ч 30 мин</small></span><b>45-50 BYN</b></li>
+        <li><span>Гель-лак с укреплением<small>~1 ч 45 мин</small></span><b>55-65 BYN</b></li>
+        <li><span>Наращивание<small>~2 ч 30 мин</small></span><b>80-95 BYN</b></li>
+        <li><span>Коррекция наращивания<small>~2 ч</small></span><b>65-75 BYN</b></li>
+      </ul></div>
+      <div class="cat"><h3>Педикюр</h3><ul>
+        <li><span>Педикюр + гель-лак<small>~1 ч 30 мин</small></span><b>55-65 BYN</b></li>
+        <li><span>Педикюр без покрытия<small>~1 ч</small></span><b>40-45 BYN</b></li>
+      </ul></div>
+      <div class="cat"><h3>Дизайн (за ноготь)</h3><ul>
+        <li><span>Френч</span><b>1-1,5 BYN</b></li>
+        <li><span>Стразы</span><b>1,5-2,5 BYN</b></li>
+        <li><span>Слайдеры</span><b>1-1,5 BYN</b></li>
+        <li><span>Ручная роспись</span><b>3-6 BYN</b></li>
+      </ul></div>
+    </div>
+    <p class="note">Цены примерные (демо). Точную стоимость назовёт мастер.</p>
+    <!-- PRICES:END -->
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="eyebrow">Работы</div>
+      <h2>Дизайны мастеров</h2>
+      <p class="lead">Сюда - фото из Instagram @oskar.nails. Сейчас стоковые примеры.</p>
+      <div class="filters" id="filters"></div>
+      <div class="works" id="works-grid"></div>
+    </div>
+  </section>
+
+  <section id="find" class="calc">
+    <div class="wrap">
+      <div class="eyebrow">Как найти</div>
+      <h2>Короля 88</h2>
+      <div class="map-grid">
+        <div class="map"><iframe title="Карта" loading="lazy" src="https://yandex.by/map-widget/v1/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8F%2088&z=16"></iframe></div>
+        <div class="info">
+          <div class="line"><div class="ic">📍</div><div><b>Минск, ул. Короля 88</b><small>Маршрут - в Яндекс.Картах</small></div></div>
+          <div class="line"><div class="ic">📞</div><div><a href="tel:+375298893314">+375 29 889-33-14</a><small>Telegram, Viber, WhatsApp</small></div></div>
+          <div class="line"><div class="ic">📷</div><div><a href="https://www.instagram.com/oskar.nails/" target="_blank" rel="noopener">@oskar.nails</a><small>Работы и новости</small></div></div>
+          <div class="line"><div class="ic">🗓</div><div><b>По записи</b><small>Свободное время видно в DIKIDI</small></div></div>
+          <div class="btn-grid">
+            <a class="btn btn-primary" data-book href="#">Записаться</a>
+            <a class="btn btn-ghost" href="https://yandex.by/maps/?text=%D0%9E%D1%81%D0%BA%D0%B0%D1%80%20%D0%BD%D0%BE%D0%B3%D1%82%D0%B8%20%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8F%2088" target="_blank" rel="noopener">Маршрут</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Демо-концепт, не официальный сайт студии Oskar. Цены примерные, фото - стоковые с <a href="../img/CREDITS.txt">Wikimedia Commons</a>.</p>
+    <p>Дмитрий Гузерчук · <a href="https://guzerchuk.site">guzerchuk.site</a></p>
+  </div>
+</footer>
+
+<div class="demo-bar"><div class="in"><p><b>Демо-версия</b> · не официальный сайт Oskar</p><a class="btn" href="../">К предложению</a></div></div>
+
+<script>
+(function(){
+'use strict';
+const D = window.OSKAR, C = D.config.calc, E = window.OskarEngine;
+document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+document.querySelectorAll('[data-bot]').forEach(a => { a.href = BOT_URL; });
+
+/* calculator: same rules and prices as the bot (bot/config.json -> data/data.js) */
+const st = {length:'medium', coating:'gel', design:'french', nails:'10'};
+const groups = [['length', 'Длина', C.length], ['coating', 'Покрытие', C.coating], ['design', 'Дизайн', C.design],
+  ['nails', 'На скольких ногтях дизайн', C.nails_options.map(n => ({id:String(n), name: n === 10 ? 'Все 10' : String(n)}))]];
+const qs = document.getElementById('qs');
+groups.forEach(([key, title, opts]) => {
+  const q = document.createElement('div'); q.className = 'q';
+  q.innerHTML = '<b>' + title + '</b><div class="opts" data-key="' + key + '"></div>';
+  const box = q.querySelector('.opts');
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.dataset.id = o.id;
+    b.onclick = () => { st[key] = o.id; draw(); };
+    box.appendChild(b);
+  });
+  qs.appendChild(q);
+});
+const dur = m => { const h = Math.floor(m / 60), r = m % 60; return h && r ? h + ' ч ' + r + ' мин' : h ? h + ' ч' : r + ' мин'; };
+function draw(){
+  qs.querySelectorAll('.opts').forEach(box => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[box.dataset.key] === b.dataset.id)));
+  qs.querySelector('[data-key="nails"]').classList.toggle('off', st.design === 'plain');
+  const p = E.cleanParams(D, {length: st.length, coating: st.coating, designs: st.design === 'plain' ? [] : [{id: st.design, nails: +st.nails}]});
+  const e = E.estimate(D, p);
+  document.getElementById('sum').textContent = '≈ ' + e.price_min + '-' + e.price_max + ' BYN';
+  document.getElementById('time').textContent = '~' + dur(e.minutes);
+  const name = (g, id) => E.opt(D.config, g, id).name;
+  document.getElementById('params').textContent = [name('length', st.length), name('coating', st.coating).toLowerCase(),
+    st.design === 'plain' ? 'однотон' : name('design', st.design).toLowerCase() + ' ×' + st.nails].join(', ');
+}
+draw();
+
+/* gallery placeholders: the studio's own Instagram photos go here */
+const WORKS = [
+  {img:'french-glitter', tag:'french'}, {img:'stones-dark', tag:'rhinestones'}, {img:'painting-flowers', tag:'painting'},
+  {img:'red-almond', tag:'plain'}, {img:'french-ext', tag:'french'}, {img:'crystal-lilac', tag:'rhinestones'},
+  {img:'art-pink', tag:'painting'}, {img:'french-classic', tag:'french'}
+];
+const FILTERS = [['all', 'Все'], ['french', 'Френч'], ['rhinestones', 'Стразы'], ['painting', 'Роспись'], ['plain', 'Однотон']];
+const grid = document.getElementById('works-grid'), fl = document.getElementById('filters');
+WORKS.forEach(w => {
+  const d = document.createElement('div'); d.className = 'work'; d.dataset.tag = w.tag;
+  d.innerHTML = '<img loading="lazy" alt="" src="../img/' + w.img + '.jpg"><span>Сюда - из Instagram</span>';
+  grid.appendChild(d);
+});
+FILTERS.forEach(([id, t], i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (!i) b.classList.add('on');
+  b.onclick = () => {
+    fl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    grid.querySelectorAll('.work').forEach(w => { w.hidden = id !== 'all' && w.dataset.tag !== id; });
+  };
+  fl.appendChild(b);
+});
+})();
+</script>
+</body>
+</html>

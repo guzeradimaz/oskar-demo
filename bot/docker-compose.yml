@@ -1,0 +1,17 @@
+services:
+  oskar-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /app/state/oskar.db
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: 8821
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./faq.json:/app/faq.json:ro
+      - oskar-state:/app/state
+    ports:
+      - "127.0.0.1:8821:8821"   # наружу не светим; nginx: /demo/oskar/api/ -> 127.0.0.1:8821/api/
+volumes:
+  oskar-state:
